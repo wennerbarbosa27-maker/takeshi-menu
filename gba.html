@@ -4,92 +4,215 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#160b29">
-<title>Takeshi GBA Emulator</title>
+<title>Takeshi GBA</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10091d;color:#fff;font-family:Arial,sans-serif;padding:16px}
-header{text-align:center;padding:18px 5px}
-.logo{font-size:48px}
-h1{color:#c99aff;margin:8px 0;font-size:27px}
-.sub{color:#a99ab9;font-size:12px;letter-spacing:2px}
-.card{background:#211432;border:1px solid #513276;border-radius:19px;padding:17px;margin:13px 0}
-h3{margin-top:0;color:#d8b9ff}
-input{width:100%;padding:12px;background:#130b20;color:white;border-radius:10px}
-button{width:100%;padding:15px;background:#8746d1;color:white;border:0;border-radius:12px;font-weight:bold;margin-top:12px;font-size:15px}
-#game{width:100%;min-height:230px;background:#08050d;border-radius:12px;overflow:hidden}
+body{margin:0;background:#10091d;color:white;font-family:Arial;padding:16px}
+header{text-align:center;padding:15px}
+h1{color:#c99aff;margin:8px}
+.sub{color:#ad9abb;font-size:12px;letter-spacing:2px}
+.card{background:#211432;border:1px solid #513276;border-radius:19px;padding:16px;margin:14px 0}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game{background:#302044;border:1px solid #67438b;border-radius:15px;padding:12px;text-align:center}
+.cover{height:115px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:65px;margin-bottom:10px}
+.pokemon{background:linear-gradient(140deg,#e9b83c,#b83b39)}
+.tetris{background:linear-gradient(140deg,#5236a1,#151d58)}
+button{background:#8848d1;color:white;border:0;border-radius:11px;padding:13px;font-weight:bold;width:100%;margin-top:9px}
+.secondary{background:#38264c}
+input{width:100%;margin:10px 0;color:white}
+#player{display:none}
+#game{width:100%;min-height:260px;background:#05030a;border-radius:12px;overflow:hidden}
 #game canvas{max-width:100%}
-#status{color:#c9a6ee;text-align:center;padding:12px;font-size:13px}
-.note{font-size:12px;color:#b5a7c5;line-height:1.6}
+#tetris{display:none;text-align:center}
+canvas#board{width:100%;max-width:300px;background:#080512;border:2px solid #8153ae;border-radius:10px;touch-action:none}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:12px auto}
+.controls button{font-size:20px}
+.note{font-size:12px;color:#b5a7c5;line-height:1.5}
+#status{color:#c9a6ee;text-align:center;font-size:13px;margin-top:10px}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">🎮</div>
+<div style="font-size:44px">🎮</div>
 <h1>TAKESHI GBA</h1>
-<div class="sub">GAME BOY ADVANCE EMULATOR</div>
+<div class="sub">GAME BOY ADVANCE LIBRARY</div>
 </header>
 
-<div class="card">
-<h3>📂 Biblioteca de jogos</h3>
-<p class="note">Escolha um arquivo GBA do seu aparelho.</p>
+<section id="library" class="card">
+<h3>🎮 Biblioteca de jogos</h3>
+<div class="games">
+<div class="game">
+<div class="cover pokemon">⚡</div>
+<b>POKÉMON</b>
+<p class="note">Game Boy Advance</p>
+<button onclick="pokemon()">JOGAR</button>
+</div>
+<div class="game">
+<div class="cover tetris">🧩</div>
+<b>TETRIS</b>
+<p class="note">Clássico de blocos</p>
+<button onclick="tetris()">JOGAR</button>
+</div>
+</div>
+<p class="note">Escolha seu jogo para começar.</p>
+</section>
+
+<section id="player" class="card">
+<button class="secondary" onclick="voltar()">⬅ VOLTAR À BIBLIOTECA</button>
+<h3>⚡ Pokémon GBA</h3>
+<p class="note">Selecione sua própria ROM Pokémon em formato .gba.</p>
 <input id="rom" type="file" accept=".gba">
-<button id="start">▶ INICIAR EMULADOR</button>
-<div id="status">Aguardando seleção do jogo...</div>
-</div>
-
-<div class="card">
-<h3>🕹️ Console</h3>
+<button onclick="iniciarPokemon()">▶ INICIAR POKÉMON</button>
+<div id="status"></div>
 <div id="game"></div>
-</div>
+</section>
 
-<div class="card">
-<p class="note">
-Controles virtuais: direcional, A, B, L, R, START e SELECT.<br><br>
-O emulador precisa de internet para carregar seus componentes. Utilize jogos que você tenha autorização para usar.
-</p>
+<section id="tetris" class="card">
+<button class="secondary" onclick="voltar()">⬅ VOLTAR À BIBLIOTECA</button>
+<h3>🧩 TETRIS</h3>
+<p id="score">Pontos: 0</p>
+<canvas id="board" width="240" height="400"></canvas>
+<div class="controls">
+<button onclick="move(-1)">⬅</button>
+<button onclick="rotate()">🔄</button>
+<button onclick="move(1)">➡</button>
+<button onclick="drop()">⬇</button>
+<button onclick="pause()">⏯</button>
+<button onclick="restart()">↻</button>
 </div>
+<p class="note">Use as setas do teclado ou os controles na tela.</p>
+</section>
 
 <script>
-const input=document.getElementById('rom');
-const status=document.getElementById('status');
-let iniciado=false;
-
-document.getElementById('start').onclick=()=>{
- const file=input.files[0];
- if(!file){
-   status.textContent='Selecione um arquivo .gba primeiro.';
-   return;
+const $=id=>document.getElementById(id);
+function voltar(){
+ $('library').style.display='block';
+ $('player').style.display='none';
+ $('tetris').style.display='none';
+ if(window.EJS_emulator)location.reload();
+}
+function pokemon(){
+ $('library').style.display='none';
+ $('player').style.display='block';
+ $('tetris').style.display='none';
+}
+function iniciarPokemon(){
+ const f=$('rom').files[0];
+ if(!f||!f.name.toLowerCase().endsWith('.gba')){
+ $('status').textContent='Selecione uma ROM GBA válida.';
+ return;
  }
- if(!file.name.toLowerCase().endsWith('.gba')){
-   status.textContent='Selecione um arquivo GBA válido.';
-   return;
- }
- if(iniciado){
-   status.textContent='Recarregue a página para iniciar outro jogo.';
-   return;
- }
-
- iniciado=true;
- status.textContent='Carregando emulador...';
-
+ $('status').textContent='Carregando Pokémon...';
+ $('game').innerHTML='';
  window.EJS_player='#game';
  window.EJS_core='gba';
- window.EJS_gameName=file.name.replace(/\.gba$/i,'');
- window.EJS_gameUrl=URL.createObjectURL(file);
+ window.EJS_gameName=f.name;
+ window.EJS_gameUrl=URL.createObjectURL(f);
  window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';
  window.EJS_startOnLoaded=true;
  window.EJS_color='#984de0';
- window.EJS_backgroundColor='#10091d';
-
- const script=document.createElement('script');
- script.src=window.EJS_pathtodata+'loader.js';
- script.onload=()=>status.textContent='Emulador carregado. Aguarde o jogo iniciar.';
- script.onerror=()=>{
-   status.textContent='Erro ao carregar. Verifique sua conexão e tente novamente.';
-   iniciado=false;
- };
- document.body.appendChild(script);
-};
+ const s=document.createElement('script');
+ s.src=window.EJS_pathtodata+'loader.js';
+ s.onerror=()=>{$('status').textContent='Falha ao carregar o emulador.'};
+ document.body.appendChild(s);
+}
+const canvas=$('board'),ctx=canvas.getContext('2d');
+const C=12,R=20,S=20;
+const colors=['#000','#9c65df','#4ac6e8','#e8d34a','#56d78b','#ed79b6','#e88c49'];
+const shapes=[
+ [[1,1,1],[0,1,0]],
+ [[1,1],[1,1]],
+ [[0,2,2],[2,2,0]],
+ [[3,3,0],[0,3,3]],
+ [[4,0,0],[4,4,4]],
+ [[0,0,5],[5,5,5]],
+ [[6,6,6,6]]
+];
+let grid, piece, score, running, timer, over;
+function newPiece(){
+ let shape=shapes[Math.floor(Math.random()*shapes.length)].map(r=>r.slice());
+ return {shape,x:Math.floor((C-shape[0].length)/2),y:0};
+}
+function restart(){
+ clearInterval(timer);
+ grid=Array.from({length:R},()=>Array(C).fill(0));
+ score=0;over=false;running=true;
+ piece=newPiece();draw();timer=setInterval(tick,550);
+}
+function collision(p){
+ return p.shape.some((row,y)=>row.some((v,x)=>v&&(
+ p.x+x<0||p.x+x>=C||p.y+y>=R||
+ (p.y+y>=0&&grid[p.y+y][p.x+x])
+ )));
+}
+function merge(){
+ piece.shape.forEach((row,y)=>row.forEach((v,x)=>{
+ if(v&&piece.y+y>=0)grid[piece.y+y][piece.x+x]=v;
+ }));
+ let lines=0;
+ grid=grid.filter(row=>{
+ if(row.every(Boolean)){lines++;return false}
+ return true;
+ });
+ while(grid.length<R)grid.unshift(Array(C).fill(0));
+ score+=lines*100;
+ $('score').textContent='Pontos: '+score;
+ piece=newPiece();
+ if(collision(piece)){over=true;running=false;clearInterval(timer)}
+}
+function move(d){
+ if(!running)return;
+ piece.x+=d;if(collision(piece))piece.x-=d;draw();
+}
+function rotate(){
+ if(!running)return;
+ const old=piece.shape;
+ piece.shape=old[0].map((_,i)=>old.map(row=>row[i]).reverse());
+ if(collision(piece))piece.shape=old;draw();
+}
+function tick(){
+ if(!running)return;
+ piece.y++;
+ if(collision(piece)){piece.y--;merge()}
+ draw();
+}
+function drop(){
+ if(!running)return;
+ while(!collision({...piece,y:piece.y+1}))piece.y++;
+ merge();draw();
+}
+function pause(){
+ if(over)return;
+ running=!running;
+ if(running)timer=setInterval(tick,550);
+ else clearInterval(timer);
+}
+function draw(){
+ ctx.fillStyle='#080512';ctx.fillRect(0,0,240,400);
+ function block(x,y,v){
+ ctx.fillStyle=colors[v];ctx.fillRect(x*S,y*S,S-1,S-1);
+ }
+ grid.forEach((row,y)=>row.forEach((v,x)=>{if(v)block(x,y,v)}));
+ if(piece)piece.shape.forEach((row,y)=>row.forEach((v,x)=>{if(v)block(piece.x+x,piece.y+y,v)}));
+ if(over){
+ ctx.fillStyle='white';ctx.font='bold 18px Arial';
+ ctx.textAlign='center';ctx.fillText('FIM DE JOGO',120,190);
+ }
+}
+function tetris(){
+ $('library').style.display='none';
+ $('player').style.display='none';
+ $('tetris').style.display='block';
+ restart();
+}
+document.addEventListener('keydown',e=>{
+ if($('tetris').style.display!=='block')return;
+ if(e.key==='ArrowLeft')move(-1);
+ if(e.key==='ArrowRight')move(1);
+ if(e.key==='ArrowDown')tick();
+ if(e.key==='ArrowUp')rotate();
+ if(e.key===' ')drop();
+});
 </script>
 </body>
 </html>
