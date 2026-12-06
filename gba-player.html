@@ -9,6 +9,10 @@
 </style>
 </head>
 <body>
+<div style="padding:10px 14px;background:#171022;display:flex;align-items:center;justify-content:space-between">
+<strong id="gametitle">Jogo GBA</strong>
+<a href="./gba.html" style="color:#d7baff;text-decoration:none;font-weight:700">← VOLTAR AOS JOGOS</a>
+</div>
 <div id="message">Carregando jogo...</div>
 <div id="game"></div>
 <script>
@@ -17,6 +21,7 @@
  const rom=params.get('rom');
  const name=params.get('name')||'Jogo GBA';
  const message=document.getElementById('message');
+ document.getElementById('gametitle').textContent=name;
  if(!rom||!/^https:\/\/cdn\.jsdelivr\.net\/gh\/gbadev-org\/games@master\/entries\//.test(rom)){
    message.textContent='Endereço da ROM inválido.';return;
  }
