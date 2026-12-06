@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10091d"><title>Takeshi Retro • Emuladores</title>
+<style>
+:root{color-scheme:dark;--bg:#10091d;--panel:#211432;--line:#513276;--accent:#bd8cff;--muted:#b8a9c8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,Arial,sans-serif;padding:14px;max-width:900px;margin:auto}
+header{text-align:center;padding:18px 8px}h1{color:var(--accent);margin:4px 0;font-size:27px}.sub{color:var(--muted);font-size:11px;letter-spacing:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0}
+.systems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.system{border:1px solid #67438b;background:#302044;color:white;border-radius:14px;padding:14px;text-align:left;cursor:pointer}
+.system.active{outline:2px solid var(--accent);background:#493064}
+.system strong{display:block;font-size:17px}.system small{color:#d0c1df}
+button,.back{border:0;border-radius:11px;padding:12px;background:#8848d1;color:white;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
+input[type=file]{width:100%;padding:12px;background:#160d23;border:1px solid #68478a;border-radius:11px;color:white}
+#screen{width:100%;min-height:300px;background:#05030a;border-radius:12px;overflow:hidden}
+#status{color:#d7baff;text-align:center;line-height:1.5;margin:12px 0}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+#controls{display:none}#emulator{width:100%;height:70vh;min-height:340px}
+@media(min-width:650px){.systems{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head><body>
+<header><div style="font-size:42px">🕹️</div><h1>TAKESHI RETRO</h1><div class="sub">GBA • NINTENDO 64 • SNES • NES</div></header>
+<section class="panel">
+<a class="back" href="./gba.html">← Biblioteca GBA</a>
+<h2>Escolha o console</h2>
+<div class="systems" id="systems">
+<button class="system active" data-core="gba" data-label="Game Boy Advance"><strong>🎮 GBA</strong><small>Game Boy Advance</small></button>
+<button class="system" data-core="n64" data-label="Nintendo 64"><strong>🟢 N64</strong><small>Nintendo 64</small></button>
+<button class="system" data-core="snes" data-label="Super Nintendo"><strong>🟣 SNES</strong><small>Super Nintendo</small></button>
+<button class="system" data-core="nes" data-label="Nintendo"><strong>🔴 NES</strong><small>Nintendo 8-bit</small></button>
+</div>
+</section>
+<section class="panel" id="setup">
+<h2 id="consoleTitle">Game Boy Advance</h2>
+<p>Selecione um arquivo de jogo compatível com o console escolhido.</p>
+<input id="rom" type="file" accept=".gba,.gbc,.gb">
+<p class="note" id="formats">Formatos: .gba, .gbc ou .gb</p>
+<button id="start" type="button">ABRIR JOGO</button>
+<div id="status" role="status">Escolha o console e selecione seu arquivo.</div>
+<p class="note">O arquivo é aberto localmente no seu navegador e não é enviado ao site. Use somente jogos homebrew, de domínio público ou arquivos que você tenha autorização para utilizar. Este site não fornece ROMs comerciais.</p>
+</section>
+<section class="panel" id="controls" style="display:none">
+<button id="back" type="button">← TROCAR DE JOGO</button>
+<h3 id="playing"></h3><div id="emulator"></div>
+</section>
+<script>
+(function(){
+ const configs={
+  gba:{label:'Game Boy Advance',accept:'.gba,.gbc,.gb',formats:'Formatos: .gba, .gbc ou .gb'},
+  n64:{label:'Nintendo 64',accept:'.z64,.n64,.v64',formats:'Formatos: .z64, .n64 ou .v64'},
+  snes:{label:'Super Nintendo',accept:'.smc,.sfc',formats:'Formatos: .smc ou .sfc'},
+  nes:{label:'Nintendo (NES)',accept:'.nes',formats:'Formato: .nes'}
+ };
+ let core='gba',objectUrl=null,loader=null;
+ const $=id=>document.getElementById(id);
+ document.querySelectorAll('.system').forEach(btn=>btn.addEventListener('click',()=>{
+  core=btn.dataset.core;
+  document.querySelectorAll('.system').forEach(x=>x.classList.toggle('active',x===btn));
+  $('consoleTitle').textContent=configs[core].label;
+  $('formats').textContent=configs[core].formats;
+  $('rom').value='';$('rom').accept=configs[core].accept;
+  $('status').textContent='Agora selecione um arquivo '+configs[core].formats.replace('Formatos: ','').replace('Formato: ','')+'.';
+ }));
+ $('start').addEventListener('click',()=>{
+  const file=$('rom').files&&$('rom').files[0];
+  if(!file){$('status').textContent='Selecione um arquivo de jogo primeiro.';return;}
+  const ext='.'+file.name.split('.').pop().toLowerCase();
+  if(!configs[core].accept.split(',').includes(ext)){$('status').textContent='Esse arquivo não corresponde ao console selecionado.';return;}
+  if(objectUrl)URL.revokeObjectURL(objectUrl);
+  objectUrl=URL.createObjectURL(file);
+  $('setup').style.display='none';$('controls').style.display='block';
+  $('playing').textContent=configs[core].label+' — '+file.name;
+  $('status').textContent='Iniciando emulador...';
+  $('emulator').innerHTML='<div id="screen"></div>';
+  window.EJS_player='#screen';window.EJS_core=core;window.EJS_gameName=file.name;
+  window.EJS_gameUrl=objectUrl;window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';
+  window.EJS_startOnLoaded=true;window.EJS_color='#984de0';window.EJS_language='pt-BR';
+  window.EJS_onGameStart=function(){$('status').textContent='Jogo iniciado. Divirta-se!';};
+  if(loader){loader.remove();loader=null;}
+  loader=document.createElement('script');loader.src='https://cdn.emulatorjs.org/stable/data/loader.js';
+  loader.onerror=()=>{$('status').textContent='Não foi possível carregar o emulador. Confira a conexão e tente novamente.';};
+  document.body.appendChild(loader);
+ });
+ $('back').addEventListener('click',()=>{
+  if(loader){loader.remove();loader=null;}
+  if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}
+  ['EJS_player','EJS_core','EJS_gameName','EJS_gameUrl','EJS_pathtodata','EJS_startOnLoaded','EJS_onGameStart'].forEach(k=>{try{delete window[k]}catch(e){}});
+  $('controls').style.display='none';$('setup').style.display='block';$('emulator').innerHTML='';$('status').textContent='Escolha outro console ou arquivo.';
+ });
+})();
+</script></body></html>
