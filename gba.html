@@ -43,12 +43,13 @@ button:disabled{opacity:.5}.secondary{background:#38264c;margin-bottom:12px}
 <div id="status"></div><div id="emulator"></div>
 </section>
 <script>
-const API='https://proxy.cors.dev/https://hh3.gbdev.io/api';
+const UPSTREAM='https://hh3.gbdev.io/api';
+const proxy=url=>'https://proxy.cors.dev/?url='+encodeURIComponent(url);
 const $=id=>document.getElementById(id);
 let entries=[],page=-1,totalPages=1,filtered=[],busy=false;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function getTags(g){return Array.isArray(g.tags)?g.tags:[]}
-function coverUrl(g){const shot=Array.isArray(g.screenshots)&&g.screenshots[0];return shot?API+'/entry/'+encodeURIComponent(g.slug)+'/'+encodeURIComponent(shot):''}
+function coverUrl(g){const shot=Array.isArray(g.screenshots)&&g.screenshots[0];return shot?proxy(UPSTREAM+'/entry/'+encodeURIComponent(g.slug)+'/'+encodeURIComponent(shot)):''}
 function playable(g){return Array.isArray(g.files)&&g.files.some(f=>f.playable)}
 function allowed(g){const lic=String(g.gameLicense||g.license||'').toLowerCase();return !lic||!/(all rights reserved|proprietary|commercial|copyright only)/i.test(lic)}
 function render(){
@@ -73,7 +74,7 @@ async function loadPage(){
  const cats=[...new Set(entries.flatMap(getTags))].sort();
  $('category').innerHTML='<option value="">Todas as categorias</option>'+cats.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');
  render();
- }catch(e){$('count').textContent='Erro ao carregar catálogo: '+(e.message||'falha de rede');$('games').innerHTML='<div class="empty">Não foi possível buscar os jogos. Confira a conexão e tente novamente. <button onclick="loadPage()">TENTAR NOVAMENTE</button></div>';}
+ }catch(e){$('count').textContent='Erro ao carregar catálogo: '+(e.message||String(e));$('games').innerHTML='<div class="empty">Não foi possível buscar os jogos. Confira a conexão e tente novamente. <button onclick="loadPage()">TENTAR NOVAMENTE</button></div>';}
  finally{busy=false;$('more').disabled=false;$('more').textContent='CARREGAR MAIS JOGOS'}
 }
 async function playGame(slug){
@@ -81,7 +82,7 @@ async function playGame(slug){
  const file=(g.files||[]).find(f=>f.playable);if(!file)return;
  $('library').style.display='none';$('player').style.display='block';$('playingTitle').textContent=g.title||slug;$('status').textContent='Baixando '+file.filename+'...';$('emulator').innerHTML='';
  try{
- const url=API+'/entry/'+encodeURIComponent(slug)+'/'+encodeURIComponent(file.filename);
+ const url=proxy(UPSTREAM+'/entry/'+encodeURIComponent(slug)+'/'+encodeURIComponent(file.filename));
  const res=await fetch(url,{method:'GET',credentials:'omit'});if(!res.ok)throw new Error('Download HTTP '+res.status);
  const blob=await res.blob();const romUrl=URL.createObjectURL(blob);
  window.EJS_player='#emulator';window.EJS_core='gba';window.EJS_gameName=g.title||slug;window.EJS_gameUrl=romUrl;window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';window.EJS_startOnLoaded=true;window.EJS_color='#984de0';
