@@ -85,21 +85,24 @@ function render(){
  $('more').style.display=page<totalPages?'block':'none';
 }
 async function loadPage(){
- if(busy||page>=totalPages)return;
+ if(busy)return;
  busy=true;$('more').disabled=true;$('more').textContent='CARREGANDO...';
  try{
-  const next=page+1;
-  const data=await getExternal(endpoint('/search?platform=GBA&page='+next+'&results=10&sort=title&order=asc'));
+  const response=await fetch('./catalog/gba.json?v='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('Catálogo local ainda não publicado (HTTP '+response.status+'). Aguarde a atualização automática do GitHub e tente novamente.');
+  const data=await response.json();
   const list=Array.isArray(data.entries)?data.entries:[];
-  if(!list.length&&next===1)throw new Error('A API respondeu, mas não enviou a lista de jogos (campo entries).');
-  for(const g of list)if(g&&g.slug&&!entries.some(x=>x.slug===g.slug))entries.push(g);
-  page=Number(data.page_current)||next;
-  totalPages=Number(data.page_total)||page;
+  if(!list.length)throw new Error('O catálogo salvo está vazio. A atualização automática precisa ser concluída.');
+  entries=list.filter(g=>g&&g.slug);
+  page=1;totalPages=1;
   const cats=[...new Set(entries.flatMap(tags))].sort();
   $('category').innerHTML='<option value="">Todas as categorias</option>'+cats.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');
   render();
+  const updated=data.updated_at?new Date(data.updated_at).toLocaleString('pt-BR'):'';
+  $('count').textContent=entries.length+' jogos disponíveis'+(updated?' • catálogo atualizado em '+updated:'');
+  $('more').style.display='none';
  }catch(e){
-  $('count').textContent='Não foi possível carregar os jogos.';
+  $('count').textContent='Não foi possível carregar o catálogo.';
   $('games').innerHTML='<div class="empty">'+esc(e.message)+'<br><br><button onclick="loadPage()">TENTAR NOVAMENTE</button></div>';
  }finally{busy=false;$('more').disabled=false;$('more').textContent='CARREGAR MAIS JOGOS';}
 }
