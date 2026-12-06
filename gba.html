@@ -43,34 +43,20 @@ button:disabled{opacity:.5}.secondary{background:#38264c;margin-bottom:12px}
 <div id="status"></div><div id="emulator"></div>
 </section>
 <script>
-const API='https://hh3.gbdev.io/api'; // usado para obter as ROMs e capas
 const $=id=>document.getElementById(id);
-let entries=[],page=0,totalPages=1,busy=false,romObjectUrl=null,emulatorScript=null;
+let entries=[],page=0,totalPages=1,busy=false,emulatorScript=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tags=g=>Array.isArray(g.tags)?g.tags:[];
 const endpoint=(path)=>API+path;
-const proxies=[
- u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),
- u=>'https://corsproxy.io/?url='+encodeURIComponent(u),
- u=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u)
-];
-async function getExternal(url,type='json'){
- let errors=[];
- for(const makeUrl of proxies){
-  try{
-   const response=await fetch(makeUrl(url),{method:'GET',cache:'no-store'});
-   if(!response.ok)throw new Error('HTTP '+response.status);
-   if(type==='blob'){const blob=await response.blob();if(!blob.size)throw new Error('arquivo vazio');return blob;}
-   const data=await response.json();
-   if(!data||typeof data!=='object')throw new Error('resposta inválida');
-   return data;
-  }catch(e){errors.push(e.message||String(e));}
- }
- throw new Error('Servidores de catálogo indisponíveis ('+errors.join(' / ')+')');
+
+function assetUrl(g,filename){
+ const parts=String(filename||'').split('/').filter(Boolean).map(encodeURIComponent);
+ return 'https://raw.githubusercontent.com/gbadev-org/games/master/entries/'+encodeURIComponent(g.slug)+'/'+parts.join('/');
 }
 function coverUrl(g){
- const shot=Array.isArray(g.screenshots)&&g.screenshots[0];
- return shot?proxies[0](endpoint('/entry/'+encodeURIComponent(g.slug)+'/'+encodeURIComponent(shot))):'';
+ const shots=Array.isArray(g.screenshots)?g.screenshots:[];
+ const shot=shots.find(x=>/\.(png|jpe?g|gif|webp)$/i.test(x))||shots[0];
+ return shot?assetUrl(g,shot):'';
 }
 function isPlayable(g){return Array.isArray(g.files)&&g.files.some(f=>f&&f.playable&&f.filename);}
 function render(){
@@ -110,22 +96,23 @@ async function playGame(slug){
  const g=entries.find(x=>x.slug===slug),file=(g?.files||[]).find(f=>f&&f.playable&&f.filename);
  if(!g||!file)return;
  $('library').style.display='none';$('player').style.display='block';$('playingTitle').textContent=g.title||slug;
- $('status').textContent='Baixando o jogo...';$('emulator').innerHTML='';
+ $('status').textContent='Carregando arquivo do jogo...';$('emulator').innerHTML='';
  try{
-  if(romObjectUrl)URL.revokeObjectURL(romObjectUrl);
-  const rom=await getExternal(endpoint('/entry/'+encodeURIComponent(slug)+'/'+encodeURIComponent(file.filename)),'blob');
-  romObjectUrl=URL.createObjectURL(rom);
+  const romUrl=assetUrl(g,file.filename);
+  const check=await fetch(romUrl,{method:'HEAD',cache:'no-store'});
+  if(!check.ok)throw new Error('ROM indisponível no repositório (HTTP '+check.status+').');
   window.EJS_player='#emulator';window.EJS_core='gba';window.EJS_gameName=g.title||slug;
-  window.EJS_gameUrl=romObjectUrl;window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';
+  window.EJS_gameUrl=romUrl;window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';
   window.EJS_startOnLoaded=true;window.EJS_color='#984de0';
   if(emulatorScript)emulatorScript.remove();
-  emulatorScript=document.createElement('script');emulatorScript.src=window.EJS_pathtodata+'loader.js';
-  emulatorScript.onload=()=>{$('status').textContent='Se o jogo não iniciar, toque dentro da tela do emulador.';};
-  emulatorScript.onerror=()=>{$('status').textContent='Falha ao carregar o emulador. Verifique a conexão.';};
+  emulatorScript=document.createElement('script');
+  emulatorScript.src=window.EJS_pathtodata+'loader.js';
+  emulatorScript.onload=()=>{$('status').textContent='Emulador carregado. Aguarde o jogo iniciar e toque na tela.';};
+  emulatorScript.onerror=()=>{$('status').textContent='Falha ao carregar o emulador. Verifique a conexão e tente novamente.';};
   document.body.appendChild(emulatorScript);
  }catch(e){$('status').textContent='Erro ao abrir o jogo: '+(e.message||String(e));}
 }
-function backToLibrary(){if(romObjectUrl){URL.revokeObjectURL(romObjectUrl);romObjectUrl=null;}location.reload();}
+function backToLibrary(){location.reload();}
 $('search').addEventListener('input',render);$('category').addEventListener('change',render);$('more').addEventListener('click',loadPage);
 loadPage();
 </script>
