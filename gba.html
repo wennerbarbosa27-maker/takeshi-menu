@@ -90,11 +90,11 @@ async function loadPage(){
  try{
   const next=page+1;
   const data=await getExternal(endpoint('/search?platform=GBA&page='+next+'&results=10&sort=title&order=asc'));
-  const list=Array.isArray(data.results)?data.results:(Array.isArray(data.entries)?data.entries:[]);
-  if(!list.length&&next===1)throw new Error('O catálogo não retornou jogos para GBA.');
+  const list=Array.isArray(data.entries)?data.entries:[];
+  if(!list.length&&next===1)throw new Error('A API respondeu, mas não enviou a lista de jogos (campo entries).');
   for(const g of list)if(g&&g.slug&&!entries.some(x=>x.slug===g.slug))entries.push(g);
   page=Number(data.page_current)||next;
-  totalPages=Number(data.page_elements)||Number(data.page_total)||page;
+  totalPages=Number(data.page_total)||page;
   const cats=[...new Set(entries.flatMap(tags))].sort();
   $('category').innerHTML='<option value="">Todas as categorias</option>'+cats.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('');
   render();
