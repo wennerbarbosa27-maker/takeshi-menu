@@ -83,6 +83,12 @@ a.back,button{border:0;border-radius:11px;padding:12px;background:#8848d1;color:
 </div>
 </section>
 
+<section class="panel" id="snesStation">
+<h2>🎮 SNES Station • Super Nintendo</h2>
+<p class="note">Emulador de Super Nintendo no navegador, inspirado no SNES Station do PS2. Não é o programa original de PS2: abre ROMs SNES compatíveis (.smc ou .sfc) diretamente aqui.</p>
+<button type="button" onclick="chooseSystem('snes')">ABRIR EMULADOR SNES</button>
+</section>
+
 <section class="panel" id="player" style="display:none">
 <button id="back" type="button">← VOLTAR À BIBLIOTECA</button>
 <h3 id="playing"></h3><div id="status" role="status">Iniciando...</div><div id="emulator"></div>
@@ -128,7 +134,7 @@ a.back,button{border:0;border-radius:11px;padding:12px;background:#8848d1;color:
   document.body.appendChild(loader);
  }
  window.playBuiltIn=function(id){const g=games[id];if(g)start(g.core,g.name,g.url);};
- window.chooseSystem=function(core){$('system').value=core;$('rom').value='';$('rom').accept=core==='n64'?'.z64,.n64,.v64':'.nes';$('upload').scrollIntoView({behavior:'smooth'});};
+ window.chooseSystem=function(core){$('system').value=core;$('rom').value='';$('rom').accept=core==='n64'?'.z64,.n64,.v64':core==='nes'?'.nes':'.smc,.sfc';$('upload').scrollIntoView({behavior:'smooth'});};
  $('system').addEventListener('change',function(){const c=this.value;$('rom').value='';$('rom').accept=c==='n64'?'.z64,.n64,.v64':c==='nes'?'.nes':'.smc,.sfc';});
  $('openLocal').addEventListener('click',function(){
   const f=$('rom').files&&$('rom').files[0];if(!f){$('status').textContent='Selecione um arquivo primeiro.';return;}
