@@ -93,24 +93,24 @@ async function loadPage(){
  }finally{busy=false;$('more').disabled=false;$('more').textContent='CARREGAR MAIS JOGOS';}
 }
 async function playGame(slug){
- const g=entries.find(x=>x.slug===slug),file=(g?.files||[]).find(f=>f&&f.playable&&f.filename);
+ const g=entries.find(x=>x.slug===slug);
+ const file=(g?.files||[]).find(f=>f&&f.playable&&f.filename);
  if(!g||!file)return;
- $('library').style.display='none';$('player').style.display='block';$('playingTitle').textContent=g.title||slug;
- $('status').textContent='Carregando arquivo do jogo...';$('emulator').innerHTML='';
- try{
-  const romUrl=assetUrl(g,file.filename);
-  window.EJS_player='#emulator';window.EJS_core='gba';window.EJS_gameName=g.title||slug;
-  window.EJS_gameUrl=romUrl;window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';
-  window.EJS_startOnLoaded=true;window.EJS_color='#984de0';window.EJS_language='pt-BR';
-  window.EJS_ready=()=>{$('status').textContent='Emulador pronto. Aguarde o jogo carregar.';};
-  window.EJS_onGameStart=()=>{$('status').textContent='Jogo iniciado!';};
-  if(emulatorScript)emulatorScript.remove();
-  emulatorScript=document.createElement('script');
-  emulatorScript.src=window.EJS_pathtodata+'loader.js';
-  emulatorScript.onload=()=>{$('status').textContent='Emulador carregado. Aguarde o jogo iniciar e toque na tela.';};
-  emulatorScript.onerror=()=>{$('status').textContent='Falha ao carregar o emulador. Verifique a conexão e tente novamente.';};
-  document.body.appendChild(emulatorScript);
- }catch(e){$('status').textContent='Erro ao abrir o jogo: '+(e.message||String(e));}
+ const romUrl=assetUrl(g,file.filename);
+ $('library').style.display='none';
+ $('player').style.display='block';
+ $('playingTitle').textContent=g.title||slug;
+ $('status').textContent='Preparando o emulador e carregando a ROM...';
+ $('emulator').innerHTML='';
+ const frame=document.createElement('iframe');
+ frame.title='Emulador GBA - '+(g.title||slug);
+ frame.allow='autoplay; fullscreen; gamepad';
+ frame.allowFullscreen=true;
+ frame.referrerPolicy='no-referrer';
+ frame.style.cssText='display:block;width:100%;height: min(72vh,620px);min-height:360px;border:0;border-radius:12px;background:#05030a';
+ frame.srcdoc='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,#game{margin:0;width:100%;height:100%;min-height:360px;background:#05030a;color:white;font-family:system-ui}#game{width:100%;height:100%}</style></head><body><div id="game"></div><script>window.EJS_player="#game";window.EJS_core="gba";window.EJS_gameName='+JSON.stringify(g.title||slug)+';window.EJS_gameUrl='+JSON.stringify(romUrl)+';window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_startOnLoaded=true;window.EJS_color="#984de0";window.EJS_language="pt-BR";window.EJS_DEBUG_XX=true;</script><script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script></body></html>';
+ frame.onload=()=>{$('status').textContent='Emulador carregado. Se necessário, toque dentro da tela para iniciar.';};
+ $('emulator').appendChild(frame);
 }
 function backToLibrary(){location.reload();}
 $('search').addEventListener('input',render);$('category').addEventListener('change',render);$('more').addEventListener('click',loadPage);
