@@ -64,10 +64,10 @@ function render(){
 async function loadPage(){
  if(busy||page>=totalPages)return;busy=true;$('more').disabled=true;$('more').textContent='CARREGANDO...';
  try{
- const next=page+1;
- const r=await fetch(API+'/search?platform=GBA&page='+next+'&page_elements=10&order_by=title&sort=asc');
+ const next=page<1?1:page+1;
+ const r=await fetch(API+'/search?platform=GBA&page='+next+'&results=10&sort=title&order=asc');
  if(!r.ok)throw new Error('HTTP '+r.status);
- const data=await r.json();const list=Array.isArray(data)?data:(data.entries||data.items||data.results_list||[]);
+ const data=await r.json();const list=Array.isArray(data.entries)?data.entries:(Array.isArray(data)?data:[]);
  entries.push(...list.filter(g=>g&&g.slug&&!entries.some(x=>x.slug===g.slug)));
  page=Number.isFinite(Number(data.page_current))?Number(data.page_current):next;totalPages=Number(data.page_total||Math.ceil((Number(data.results)||entries.length)/10)||1);
  const cats=[...new Set(entries.flatMap(getTags))].sort();
