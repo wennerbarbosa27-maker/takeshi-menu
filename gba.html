@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#160b29">
+<title>Takeshi GBA Emulator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10091d;color:#fff;font-family:Arial,sans-serif;padding:16px}
+header{text-align:center;padding:18px 5px}
+.logo{font-size:48px}
+h1{color:#c99aff;margin:8px 0;font-size:27px}
+.sub{color:#a99ab9;font-size:12px;letter-spacing:2px}
+.card{background:#211432;border:1px solid #513276;border-radius:19px;padding:17px;margin:13px 0}
+h3{margin-top:0;color:#d8b9ff}
+input{width:100%;padding:12px;background:#130b20;color:white;border-radius:10px}
+button{width:100%;padding:15px;background:#8746d1;color:white;border:0;border-radius:12px;font-weight:bold;margin-top:12px;font-size:15px}
+#game{width:100%;min-height:230px;background:#08050d;border-radius:12px;overflow:hidden}
+#game canvas{max-width:100%}
+#status{color:#c9a6ee;text-align:center;padding:12px;font-size:13px}
+.note{font-size:12px;color:#b5a7c5;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🎮</div>
+<h1>TAKESHI GBA</h1>
+<div class="sub">GAME BOY ADVANCE EMULATOR</div>
+</header>
+
+<div class="card">
+<h3>📂 Biblioteca de jogos</h3>
+<p class="note">Escolha um arquivo GBA do seu aparelho.</p>
+<input id="rom" type="file" accept=".gba">
+<button id="start">▶ INICIAR EMULADOR</button>
+<div id="status">Aguardando seleção do jogo...</div>
+</div>
+
+<div class="card">
+<h3>🕹️ Console</h3>
+<div id="game"></div>
+</div>
+
+<div class="card">
+<p class="note">
+Controles virtuais: direcional, A, B, L, R, START e SELECT.<br><br>
+O emulador precisa de internet para carregar seus componentes. Utilize jogos que você tenha autorização para usar.
+</p>
+</div>
+
+<script>
+const input=document.getElementById('rom');
+const status=document.getElementById('status');
+let iniciado=false;
+
+document.getElementById('start').onclick=()=>{
+ const file=input.files[0];
+ if(!file){
+   status.textContent='Selecione um arquivo .gba primeiro.';
+   return;
+ }
+ if(!file.name.toLowerCase().endsWith('.gba')){
+   status.textContent='Selecione um arquivo GBA válido.';
+   return;
+ }
+ if(iniciado){
+   status.textContent='Recarregue a página para iniciar outro jogo.';
+   return;
+ }
+
+ iniciado=true;
+ status.textContent='Carregando emulador...';
+
+ window.EJS_player='#game';
+ window.EJS_core='gba';
+ window.EJS_gameName=file.name.replace(/\.gba$/i,'');
+ window.EJS_gameUrl=URL.createObjectURL(file);
+ window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';
+ window.EJS_startOnLoaded=true;
+ window.EJS_color='#984de0';
+ window.EJS_backgroundColor='#10091d';
+
+ const script=document.createElement('script');
+ script.src=window.EJS_pathtodata+'loader.js';
+ script.onload=()=>status.textContent='Emulador carregado. Aguarde o jogo iniciar.';
+ script.onerror=()=>{
+   status.textContent='Erro ao carregar. Verifique sua conexão e tente novamente.';
+   iniciado=false;
+ };
+ document.body.appendChild(script);
+};
+</script>
+</body>
+</html>
