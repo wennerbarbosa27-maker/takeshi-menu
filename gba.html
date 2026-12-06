@@ -66,7 +66,7 @@ async function loadPage(){
  if(busy||page>=totalPages)return;busy=true;$('more').disabled=true;$('more').textContent='CARREGANDO...';
  try{
  const next=page<1?1:page+1;
- const r=await fetch(API+'/search?platform=GBA&page='+next+'&results=10&sort=title&order=asc',{method:'GET',credentials:'omit',cache:'no-store'});
+ const r=await fetch(proxy(UPSTREAM+'/search?platform=GBA&page='+next+'&results=10&sort=title&order=asc'),{method:'GET',credentials:'omit',cache:'no-store'});
  if(!r.ok)throw new Error('HTTP '+r.status);
  const data=await r.json();const list=Array.isArray(data.entries)?data.entries:(Array.isArray(data)?data:[]);
  entries.push(...list.filter(g=>g&&g.slug&&!entries.some(x=>x.slug===g.slug)));
