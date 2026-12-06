@@ -60,5 +60,6 @@ jobs:
             echo "Catálogo sem alterações."
           else
             git commit -m "Atualiza catálogo GBA automaticamente"
-            git push
+            git pull --rebase origin main
+          git push
           fi
