@@ -43,7 +43,7 @@ button:disabled{opacity:.5}.secondary{background:#38264c;margin-bottom:12px}
 <div id="status"></div><div id="emulator"></div>
 </section>
 <script>
-const API='https://hh3.gbdev.io/api';
+const API='https://hh3.gbdev.io/api'; // usado para obter as ROMs e capas
 const $=id=>document.getElementById(id);
 let entries=[],page=0,totalPages=1,busy=false,romObjectUrl=null,emulatorScript=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
