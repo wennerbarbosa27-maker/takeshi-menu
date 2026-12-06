@@ -51,7 +51,7 @@ const endpoint=(path)=>API+path;
 
 function assetUrl(g,filename){
  const parts=String(filename||'').split('/').filter(Boolean).map(encodeURIComponent);
- return 'https://raw.githubusercontent.com/gbadev-org/games/master/entries/'+encodeURIComponent(g.slug)+'/'+parts.join('/');
+ return 'https://cdn.jsdelivr.net/gh/gbadev-org/games@master/entries/'+encodeURIComponent(g.slug)+'/'+parts.join('/');
 }
 function coverUrl(g){
  const shots=Array.isArray(g.screenshots)?g.screenshots:[];
@@ -101,7 +101,9 @@ async function playGame(slug){
   const romUrl=assetUrl(g,file.filename);
   window.EJS_player='#emulator';window.EJS_core='gba';window.EJS_gameName=g.title||slug;
   window.EJS_gameUrl=romUrl;window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';
-  window.EJS_startOnLoaded=true;window.EJS_color='#984de0';
+  window.EJS_startOnLoaded=true;window.EJS_color='#984de0';window.EJS_language='pt-BR';
+  window.EJS_ready=()=>{$('status').textContent='Emulador pronto. Aguarde o jogo carregar.';};
+  window.EJS_onGameStart=()=>{$('status').textContent='Jogo iniciado!';};
   if(emulatorScript)emulatorScript.remove();
   emulatorScript=document.createElement('script');
   emulatorScript.src=window.EJS_pathtodata+'loader.js';
