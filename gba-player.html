@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Jogador GBA</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:#05030a;color:#fff;font-family:system-ui,sans-serif}#game{width:100%;height:100vh;min-height:360px}#message{padding:18px;text-align:center;color:#d7baff;font-size:14px}
+</style>
+</head>
+<body>
+<div id="message">Carregando jogo...</div>
+<div id="game"></div>
+<script>
+(function(){
+ const params=new URLSearchParams(location.search);
+ const rom=params.get('rom');
+ const name=params.get('name')||'Jogo GBA';
+ const message=document.getElementById('message');
+ if(!rom||!/^https:\/\/cdn\.jsdelivr\.net\/gh\/gbadev-org\/games@master\/entries\//.test(rom)){
+   message.textContent='Endereço da ROM inválido.';return;
+ }
+ window.EJS_player='#game';
+ window.EJS_core='gba';
+ window.EJS_gameName=name;
+ window.EJS_gameUrl=rom;
+ window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';
+ window.EJS_startOnLoaded=true;
+ window.EJS_color='#984de0';
+ window.EJS_language='pt-BR';
+ window.EJS_DEBUG_XX=false;
+ window.addEventListener('error',function(){message.textContent='O emulador encontrou um erro ao carregar. Confira sua conexão e tente novamente.';});
+ const loader=document.createElement('script');
+ loader.src='https://cdn.emulatorjs.org/stable/data/loader.js';
+ loader.onerror=function(){message.textContent='Falha ao carregar o emulador. Verifique a conexão com a internet.';};
+ document.body.appendChild(loader);
+})();
+</script>
+</body>
+</html>
