@@ -42,6 +42,11 @@ a.back,button{border:0;border-radius:11px;padding:12px;background:#8848d1;color:
 <article class="game" data-system="nes"><div class="cover">🛋️</div><div class="info"><div class="name">RHDE: Furniture Fight</div><div class="meta">NES • Ação • GNU All-Permissive</div><button onclick="playBuiltIn('rhde')">JOGAR</button></div></article>
 <article class="game" data-system="nes"><div class="cover">🧠</div><div class="info"><div class="name">Concentration Room</div><div class="meta">NES • Memória • GPL-3.0</div><button onclick="playBuiltIn('croom')">JOGAR</button></div></article>
 <article class="game" data-system="nes"><div class="cover">🌧️</div><div class="info"><div class="name">Thwaite</div><div class="meta">NES • Defesa • GPL-3.0</div><button onclick="playBuiltIn('thwaite')">JOGAR</button></div></article>
+<article class="game" data-system="snes"><div class="cover">🏰</div><div class="info"><div class="name">Castle Platformer</div><div class="meta">SNES • Plataforma • MIT / CC0</div><button onclick="playBuiltIn('castle')">JOGAR</button></div></article>
+<article class="game" data-system="snes"><div class="cover">🧠</div><div class="info"><div class="name">Sure Instinct</div><div class="meta">SNES • Aventura • MIT</div><button onclick="playBuiltIn('sure')">JOGAR</button></div></article>
+<article class="game" data-system="snes"><div class="cover">🏎️</div><div class="info"><div class="name">EUC Thrills</div><div class="meta">SNES • Corrida • Autorização do autor • Gratuito</div><button onclick="playBuiltIn('euc')">JOGAR</button></div></article>
+<article class="game" data-system="nes"><div class="cover">🐿️</div><div class="info"><div class="name">Nova the Squirrel</div><div class="meta">NES • Plataforma • GPL / CC BY-NC-SA</div><button onclick="playBuiltIn('nova')">JOGAR</button></div></article>
+<article class="game" data-system="n64"><div class="cover">🎮</div><div class="info"><div class="name">N64 Homebrew Game Jam 2024</div><div class="meta">Nintendo 64 • Coletânea de minijogos • Homebrew</div><button onclick="playBuiltIn('n64jam')">JOGAR</button></div></article>
 <article class="game" data-system="n64"><div class="cover">🟢</div><div class="info"><div class="name">Nintendo 64</div><div class="meta">Emulador disponível • ROM autorizada</div><button onclick="chooseSystem('n64')">ABRIR JOGO</button></div></article>
 <article class="game" data-system="nes"><div class="cover">🔴</div><div class="info"><div class="name">Nintendo (NES)</div><div class="meta">Emulador disponível • ROM autorizada</div><button onclick="chooseSystem('nes')">ABRIR JOGO</button></div></article>
 </div>
@@ -62,6 +67,11 @@ a.back,button{border:0;border-radius:11px;padding:12px;background:#8848d1;color:
 (function(){
  const $=id=>document.getElementById(id);
  const games={
+  castle:{name:'Castle Platformer',core:'snes',url:'https://raw.githubusercontent.com/im-fernando/PixelVault/main/apps/web/public/roms/castle-platformer/castle-platformer.sfc'},
+  sure:{name:'Sure Instinct',core:'snes',url:'https://raw.githubusercontent.com/im-fernando/PixelVault/main/apps/web/public/roms/sure-instinct/sure-instinct.sfc'},
+  euc:{name:'EUC Thrills — SNES Edition',core:'snes',url:'https://raw.githubusercontent.com/im-fernando/PixelVault/main/apps/web/public/roms/euc-thrills/euc-thrills.sfc'},
+  nova:{name:'Nova the Squirrel',core:'nes',url:'https://raw.githubusercontent.com/jimmykurc/nes-web-emu/main/roms/nova.nes'},
+  n64jam:{name:'N64 Homebrew Game Jam 2024',core:'n64',url:'https://github.com/n64brew/N64brew-GameJam2024/releases/download/1.2.1/gamejam2024.z64'},
   viper:{name:'Pixel Viper',core:'nes',url:'https://raw.githubusercontent.com/jimmykurc/nes-web-emu/main/roms/pixel-viper.nes'},
   '2048':{name:'2048',core:'nes',url:'https://raw.githubusercontent.com/jimmykurc/nes-web-emu/main/roms/2048.nes'},
   robot:{name:'robotfindskitten',core:'nes',url:'https://raw.githubusercontent.com/jimmykurc/nes-web-emu/main/roms/robotfindskitten.nes'},
