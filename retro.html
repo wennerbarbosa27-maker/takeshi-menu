@@ -51,6 +51,38 @@ a.back,button{border:0;border-radius:11px;padding:12px;background:#8848d1;color:
 <article class="game" data-system="nes"><div class="cover">🔴</div><div class="info"><div class="name">Nintendo (NES)</div><div class="meta">Emulador disponível • ROM autorizada</div><button onclick="chooseSystem('nes')">ABRIR JOGO</button></div></article>
 </div>
 </section>
+
+<section class="panel" id="famous">
+<h2>Clássicos famosos</h2>
+<p class="note">Mario, Pokémon, Sonic, Zelda e outros clássicos. As capas abaixo são artes ilustrativas; selecione um arquivo de ROM que você tenha direito de usar para jogar.</p>
+<div class="grid" id="famousGrid">
+<article class="game famous-game" data-system="nes"><div class="cover">🍄</div><div class="info"><div class="name">Super Mario Bros.</div><div class="meta">NES • Clássico</div><button type="button" onclick="loadFamous('nes',"Super Mario Bros.")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="nes"><div class="cover">🗡️</div><div class="info"><div class="name">The Legend of Zelda</div><div class="meta">NES • Clássico</div><button type="button" onclick="loadFamous('nes',"The Legend of Zelda")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="nes"><div class="cover">🟡</div><div class="info"><div class="name">Pac-Man</div><div class="meta">NES • Clássico</div><button type="button" onclick="loadFamous('nes',"Pac-Man")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="nes"><div class="cover">🔷</div><div class="info"><div class="name">Tetris</div><div class="meta">NES • Clássico</div><button type="button" onclick="loadFamous('nes',"Tetris")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="nes"><div class="cover">🤖</div><div class="info"><div class="name">Mega Man 2</div><div class="meta">NES • Clássico</div><button type="button" onclick="loadFamous('nes',"Mega Man 2")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="nes"><div class="cover">🧢</div><div class="info"><div class="name">Kirby's Adventure</div><div class="meta">NES • Clássico</div><button type="button" onclick="loadFamous('nes',"Kirby's Adventure")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="nes"><div class="cover">💣</div><div class="info"><div class="name">Bomberman</div><div class="meta">NES • Clássico</div><button type="button" onclick="loadFamous('nes',"Bomberman")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="nes"><div class="cover">🦍</div><div class="info"><div class="name">Donkey Kong</div><div class="meta">NES • Clássico</div><button type="button" onclick="loadFamous('nes',"Donkey Kong")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="snes"><div class="cover">🌟</div><div class="info"><div class="name">Super Mario World</div><div class="meta">SNES • Clássico</div><button type="button" onclick="loadFamous('snes',"Super Mario World")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="snes"><div class="cover">🗡️</div><div class="info"><div class="name">A Link to the Past</div><div class="meta">SNES • Clássico</div><button type="button" onclick="loadFamous('snes',"A Link to the Past")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="snes"><div class="cover">🦍</div><div class="info"><div class="name">Donkey Kong Country</div><div class="meta">SNES • Clássico</div><button type="button" onclick="loadFamous('snes',"Donkey Kong Country")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="snes"><div class="cover">⭐</div><div class="info"><div class="name">Kirby Super Star</div><div class="meta">SNES • Clássico</div><button type="button" onclick="loadFamous('snes',"Kirby Super Star")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="snes"><div class="cover">🥊</div><div class="info"><div class="name">Street Fighter II</div><div class="meta">SNES • Clássico</div><button type="button" onclick="loadFamous('snes',"Street Fighter II")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="snes"><div class="cover">🐉</div><div class="info"><div class="name">Mortal Kombat II</div><div class="meta">SNES • Clássico</div><button type="button" onclick="loadFamous('snes',"Mortal Kombat II")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="snes"><div class="cover">🏎️</div><div class="info"><div class="name">F-Zero</div><div class="meta">SNES • Clássico</div><button type="button" onclick="loadFamous('snes',"F-Zero")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="snes"><div class="cover">🦔</div><div class="info"><div class="name">Sonic the Hedgehog</div><div class="meta">Mega Drive • Clássico</div><button type="button" onclick="loadFamous('snes',"Sonic the Hedgehog")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="n64"><div class="cover">🏎️</div><div class="info"><div class="name">Mario Kart 64</div><div class="meta">N64 • Clássico</div><button type="button" onclick="loadFamous('n64',"Mario Kart 64")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="n64"><div class="cover">🧢</div><div class="info"><div class="name">Super Mario 64</div><div class="meta">N64 • Clássico</div><button type="button" onclick="loadFamous('n64',"Super Mario 64")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="n64"><div class="cover">🗡️</div><div class="info"><div class="name">Ocarina of Time</div><div class="meta">N64 • Clássico</div><button type="button" onclick="loadFamous('n64',"Ocarina of Time")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="n64"><div class="cover">🦊</div><div class="info"><div class="name">Star Fox 64</div><div class="meta">N64 • Clássico</div><button type="button" onclick="loadFamous('n64',"Star Fox 64")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="n64"><div class="cover">🔫</div><div class="info"><div class="name">GoldenEye 007</div><div class="meta">N64 • Clássico</div><button type="button" onclick="loadFamous('n64',"GoldenEye 007")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="n64"><div class="cover">🍄</div><div class="info"><div class="name">Paper Mario</div><div class="meta">N64 • Clássico</div><button type="button" onclick="loadFamous('n64',"Paper Mario")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="n64"><div class="cover">⚽</div><div class="info"><div class="name">Mario Tennis</div><div class="meta">N64 • Clássico</div><button type="button" onclick="loadFamous('n64',"Mario Tennis")">ESCOLHER ROM</button></div></article>
+<article class="game famous-game" data-system="n64"><div class="cover">🦍</div><div class="info"><div class="name">Donkey Kong 64</div><div class="meta">N64 • Clássico</div><button type="button" onclick="loadFamous('n64',"Donkey Kong 64")">ESCOLHER ROM</button></div></article>
+</div>
+</section>
+
 <section class="panel" id="player" style="display:none">
 <button id="back" type="button">← VOLTAR À BIBLIOTECA</button>
 <h3 id="playing"></h3><div id="status" role="status">Iniciando...</div><div id="emulator"></div>
@@ -103,7 +135,7 @@ a.back,button{border:0;border-radius:11px;padding:12px;background:#8848d1;color:
   const core=$('system').value,ext='.'+f.name.split('.').pop().toLowerCase();
   const allowed={n64:['.z64','.n64','.v64'],nes:['.nes'],snes:['.smc','.sfc']};
   if(!allowed[core].includes(ext)){alert('O formato não corresponde ao console escolhido.');return;}
-  objectUrl=URL.createObjectURL(f);start(core,f.name,objectUrl);
+  objectUrl=URL.createObjectURL(f);start(core,window.pendingFamousTitle||f.name,objectUrl);window.pendingFamousTitle='';
  });
  $('back').addEventListener('click',function(){
   if(loader){loader.remove();loader=null;}if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}
@@ -117,4 +149,14 @@ a.back,button{border:0;border-radius:11px;padding:12px;background:#8848d1;color:
 })();
 </script>
 
+
+<script>
+window.loadFamous=function(core,title){
+  window.pendingFamousTitle=title;
+  const sys=document.getElementById('system');
+  sys.value=core;sys.dispatchEvent(new Event('change'));
+  document.getElementById('upload').scrollIntoView({behavior:'smooth'});
+  document.getElementById('rom').click();
+};
+</script>
 </body></html>
