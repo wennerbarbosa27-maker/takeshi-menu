@@ -65,7 +65,7 @@ function render(){
  $('games').innerHTML=list.map(g=>{
   const img=coverUrl(g),dev=Array.isArray(g.developer)?g.developer.join(', '):(g.developer||'Independente');
   const playable=isPlayable(g);
-  return '<article class="game"><div class="cover">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="Capa de '+esc(g.title||g.slug)+'" onerror="this.style.display=\\'none\\';this.parentElement.innerHTML=\\'<span>🎮</span>\\'">':'<span>🎮</span>')+'</div><div class="info"><div class="name">'+esc(g.title||g.slug)+'</div><div class="meta">'+esc(dev)+'<br>'+esc(tags(g).slice(0,2).join(' • ')||g.typetag||'GBA')+'</div><button type="button" '+(!playable?'disabled':'')+' data-game="'+esc(g.slug)+'">'+(playable?'JOGAR':'SEM ROM')+'</button></div></article>';
+  return '<article class="game"><div class="cover">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="Capa de '+esc(g.title||g.slug)+'">':'<span>🎮</span>')+'</div><div class="info"><div class="name">'+esc(g.title||g.slug)+'</div><div class="meta">'+esc(dev)+'<br>'+esc(tags(g).slice(0,2).join(' • ')||g.typetag||'GBA')+'</div><button type="button" '+(!playable?'disabled':'')+' data-game="'+esc(g.slug)+'">'+(playable?'JOGAR':'SEM ROM')+'</button></div></article>';
  }).join('')||'<div class="empty">Nenhum jogo encontrado.</div>';
  $('more').style.display=page<totalPages?'block':'none';
 }
