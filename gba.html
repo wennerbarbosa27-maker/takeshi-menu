@@ -96,22 +96,11 @@ async function playGame(slug){
  const file=(g?.files||[]).find(f=>f&&f.playable&&f.filename);
  if(!g||!file)throw new Error('ROM não encontrada no catálogo.');
  const romUrl=assetUrl(g,file.filename);
- $('library').style.display='none';
- $('player').style.display='block';
- $('playingTitle').textContent=g.title||slug;
- $('status').textContent='Abrindo a página do emulador...';
- $('emulator').innerHTML='';
- const frame=document.createElement('iframe');
- frame.title='Emulador GBA - '+(g.title||slug);
- frame.allow='autoplay; fullscreen; gamepad';
- frame.allowFullscreen=true;
- frame.referrerPolicy='strict-origin-when-cross-origin';
- frame.style.cssText='display:block;width:100%;height:min(72vh,620px);min-height:360px;border:0;border-radius:12px;background:#05030a';
- const params=new URLSearchParams({rom:romUrl,name:g.title||slug});
- frame.src='./gba-player.html?'+params.toString();
- frame.onerror=()=>{$('status').textContent='Não foi possível abrir o emulador. Verifique a conexão e tente novamente.';};
- $('emulator').appendChild(frame);
- $('status').textContent='Emulador aberto. Aguarde o carregamento da ROM.';
+ const target=new URL('gba-player.html',location.href);
+ target.searchParams.set('rom',romUrl);
+ target.searchParams.set('name',g.title||slug);
+ $('status').textContent='Abrindo '+(g.title||slug)+'...';
+ location.assign(target.href);
 }
 window.startGbaGame=function(slug){
  const status=$('status');
