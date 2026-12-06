@@ -99,8 +99,6 @@ async function playGame(slug){
  $('status').textContent='Carregando arquivo do jogo...';$('emulator').innerHTML='';
  try{
   const romUrl=assetUrl(g,file.filename);
-  const check=await fetch(romUrl,{method:'HEAD',cache:'no-store'});
-  if(!check.ok)throw new Error('ROM indisponível no repositório (HTTP '+check.status+').');
   window.EJS_player='#emulator';window.EJS_core='gba';window.EJS_gameName=g.title||slug;
   window.EJS_gameUrl=romUrl;window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';
   window.EJS_startOnLoaded=true;window.EJS_color='#984de0';
