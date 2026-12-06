@@ -36,6 +36,12 @@ a.back,button{border:0;border-radius:11px;padding:12px;background:#8848d1;color:
 <div class="grid" id="games">
 <article class="game" data-system="snes"><div class="cover">🧱</div><div class="info"><div class="name">Pink Wall</div><div class="meta">SNES • Ação • Homebrew GPL-3.0</div><button onclick="playBuiltIn('pinkwall')">JOGAR</button></div></article>
 <article class="game" data-system="snes"><div class="cover">🔢</div><div class="info"><div class="name">Super Sudoku</div><div class="meta">SNES • Quebra-cabeça • Homebrew MIT</div><button onclick="playBuiltIn('sudoku')">JOGAR</button></div></article>
+<article class="game" data-system="nes"><div class="cover">🐍</div><div class="info"><div class="name">Pixel Viper</div><div class="meta">NES • Arcade • Original MIT</div><button onclick="playBuiltIn('viper')">JOGAR</button></div></article>
+<article class="game" data-system="nes"><div class="cover">🧩</div><div class="info"><div class="name">2048</div><div class="meta">NES • Puzzle • Domínio público</div><button onclick="playBuiltIn('2048')">JOGAR</button></div></article>
+<article class="game" data-system="nes"><div class="cover">🤖</div><div class="info"><div class="name">robotfindskitten</div><div class="meta">NES • Puzzle • Licença zlib</div><button onclick="playBuiltIn('robot')">JOGAR</button></div></article>
+<article class="game" data-system="nes"><div class="cover">🛋️</div><div class="info"><div class="name">RHDE: Furniture Fight</div><div class="meta">NES • Ação • GNU All-Permissive</div><button onclick="playBuiltIn('rhde')">JOGAR</button></div></article>
+<article class="game" data-system="nes"><div class="cover">🧠</div><div class="info"><div class="name">Concentration Room</div><div class="meta">NES • Memória • GPL-3.0</div><button onclick="playBuiltIn('croom')">JOGAR</button></div></article>
+<article class="game" data-system="nes"><div class="cover">🌧️</div><div class="info"><div class="name">Thwaite</div><div class="meta">NES • Defesa • GPL-3.0</div><button onclick="playBuiltIn('thwaite')">JOGAR</button></div></article>
 <article class="game" data-system="n64"><div class="cover">🟢</div><div class="info"><div class="name">Nintendo 64</div><div class="meta">Emulador disponível • ROM autorizada</div><button onclick="chooseSystem('n64')">ABRIR JOGO</button></div></article>
 <article class="game" data-system="nes"><div class="cover">🔴</div><div class="info"><div class="name">Nintendo (NES)</div><div class="meta">Emulador disponível • ROM autorizada</div><button onclick="chooseSystem('nes')">ABRIR JOGO</button></div></article>
 </div>
@@ -56,6 +62,12 @@ a.back,button{border:0;border-radius:11px;padding:12px;background:#8848d1;color:
 (function(){
  const $=id=>document.getElementById(id);
  const games={
+  viper:{name:'Pixel Viper',core:'nes',url:'https://raw.githubusercontent.com/jimmykurc/nes-web-emu/main/roms/pixel-viper.nes'},
+  '2048':{name:'2048',core:'nes',url:'https://raw.githubusercontent.com/jimmykurc/nes-web-emu/main/roms/2048.nes'},
+  robot:{name:'robotfindskitten',core:'nes',url:'https://raw.githubusercontent.com/jimmykurc/nes-web-emu/main/roms/robotfindskitten.nes'},
+  rhde:{name:'RHDE: Furniture Fight',core:'nes',url:'https://raw.githubusercontent.com/jimmykurc/nes-web-emu/main/roms/rhde.nes'},
+  croom:{name:'Concentration Room',core:'nes',url:'https://raw.githubusercontent.com/jimmykurc/nes-web-emu/main/roms/croom.nes'},
+  thwaite:{name:'Thwaite',core:'nes',url:'https://raw.githubusercontent.com/jimmykurc/nes-web-emu/main/roms/thwaite.nes'},
   pinkwall:{name:'Pink Wall',core:'snes',url:'https://raw.githubusercontent.com/BrunoRNS/pinkwall-showcase/main/PinkWall.sfc'},
   sudoku:{name:'Super Sudoku',core:'snes',url:'https://raw.githubusercontent.com/raphnet/super_sudoku/master/releases/super_sudoku_v1.1.sfc'}
  };
